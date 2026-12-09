@@ -1,0 +1,72 @@
+# Local development stack: PostgreSQL + FastAPI (hot reload) + Next.js (hot reload).
+# Usage: cp .env.example .env && docker compose up --build
+
+name: baby-studio
+
+x-backend-env: &backend-env
+  ENVIRONMENT: development
+  LOG_JSON: "false"
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-babystudio}:${POSTGRES_PASSWORD:-babystudio}@db:5432/${POSTGRES_DB:-babystudio}
+  SECRET_KEY: ${SECRET_KEY:-dev-insecure-secret-key-change-me-0000000000}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-babystudio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-babystudio}
+      POSTGRES_DB: ${POSTGRES_DB:-babystudio}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER:-babystudio}", "-d", "${POSTGRES_DB:-babystudio}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # One-shot: applies Alembic migrations before the API starts.
+  migrate:
+    build: ./backend
+    command: ["alembic", "upgrade", "head"]
+    environment: *backend-env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    build: ./backend
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "app"]
+    environment: *backend-env
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/alembic:/app/alembic
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    environment:
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+      NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-}
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres-data:

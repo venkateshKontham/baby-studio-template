@@ -1,0 +1,47 @@
+# --- Secrets & environment (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+service-account*.json
+credentials*.json
+secrets/
+
+# --- Customer media (never commit private photographs) ---
+uploads/
+media/
+private/
+customer-albums/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Node / Next.js (see also frontend/.gitignore) ---
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+playwright-report/
+test-results/
+blob-report/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# --- Deployment tooling ---
+.vercel/

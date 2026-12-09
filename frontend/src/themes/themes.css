@@ -1,0 +1,90 @@
+/*
+ * Theme tokens. Each [data-theme] block defines the same semantic variables, so
+ * components stay theme-agnostic. Keep in sync with THEME_IDS in themes.ts.
+ * Colours use OKLCH; contrast of foreground/background pairs targets WCAG AA.
+ */
+
+:root,
+[data-theme="luxury-pastel"] {
+  color-scheme: light;
+  --background: oklch(0.99 0.008 80); /* ivory */
+  --foreground: oklch(0.3 0.03 10);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.52 0.09 5); /* soft rose (deepened for AA contrast) */
+  --primary-foreground: oklch(0.99 0.005 80);
+  --secondary: oklch(0.92 0.04 5); /* blush pink */
+  --secondary-foreground: oklch(0.32 0.04 5);
+  --muted: oklch(0.96 0.015 30);
+  --muted-foreground: oklch(0.5 0.03 10);
+  --accent: oklch(0.94 0.03 20);
+  --accent-foreground: oklch(0.3 0.03 10);
+  --border: oklch(0.9 0.02 20);
+  --ring: oklch(0.65 0.09 5);
+  --radius: 0.5rem;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-theme="cute-colorful"] {
+  color-scheme: light;
+  --background: oklch(0.985 0.02 230); /* airy pastel blue */
+  --foreground: oklch(0.3 0.05 250);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.5 0.12 245); /* pastel-blue family, deepened */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.1 95); /* yellow */
+  --secondary-foreground: oklch(0.35 0.06 80);
+  --muted: oklch(0.95 0.03 50);
+  --muted-foreground: oklch(0.48 0.04 250);
+  --accent: oklch(0.88 0.07 50); /* peach */
+  --accent-foreground: oklch(0.32 0.06 40);
+  --border: oklch(0.88 0.04 230);
+  --ring: oklch(0.7 0.1 240);
+  --radius: 1.25rem;
+  --font-display: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+}
+
+[data-theme="elegant-beige"] {
+  color-scheme: light;
+  --background: oklch(0.975 0.015 85); /* cream */
+  --foreground: oklch(0.3 0.03 60);
+  --card: oklch(0.99 0.008 85);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.45 0.06 55); /* brown */
+  --primary-foreground: oklch(0.98 0.01 85);
+  --secondary: oklch(0.9 0.03 75); /* warm beige */
+  --secondary-foreground: oklch(0.32 0.04 60);
+  --muted: oklch(0.94 0.02 80);
+  --muted-foreground: oklch(0.5 0.03 60);
+  --accent: oklch(0.91 0.03 75);
+  --accent-foreground: oklch(0.3 0.03 60);
+  --border: oklch(0.88 0.02 75);
+  --ring: oklch(0.6 0.06 55);
+  --radius: 0.25rem;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-theme="modern-premium"] {
+  color-scheme: dark;
+  --background: oklch(0.2 0.004 300); /* dark charcoal */
+  --foreground: oklch(0.96 0.004 80); /* neutral white */
+  --card: oklch(0.25 0.005 300);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.72 0.06 5); /* muted rose */
+  --primary-foreground: oklch(0.18 0.01 300);
+  --secondary: oklch(0.3 0.006 300);
+  --secondary-foreground: oklch(0.94 0.004 80);
+  --muted: oklch(0.28 0.005 300);
+  --muted-foreground: oklch(0.72 0.01 300);
+  --accent: oklch(0.32 0.02 5);
+  --accent-foreground: oklch(0.96 0.004 80);
+  --border: oklch(0.34 0.006 300);
+  --ring: oklch(0.72 0.06 5);
+  --radius: 0.125rem;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
