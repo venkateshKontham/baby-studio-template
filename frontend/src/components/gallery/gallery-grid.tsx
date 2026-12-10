@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Expand } from "lucide-react";
 
+import { Badge } from "@/components/ui/badge";
 import { StudioImage } from "@/components/media/studio-image";
 import type { GalleryImage } from "@/content/types";
 import { cn } from "@/lib/utils";
@@ -46,26 +47,37 @@ export function GalleryGrid({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: Math.min(i, 8) * 0.04 }}
-            className="mb-5 break-inside-avoid"
+            className="group relative mb-5 break-inside-avoid"
           >
+            {/* The button holds only the photo, so its label ("Open photo: ...") is its whole accessible name.
+                Caption and demo badge are visual layers beside it (WCAG 2.5.3 label in name). */}
             <button
               type="button"
               onClick={() => changeIndex(i)}
-              className="group relative block w-full overflow-hidden rounded-theme-lg text-left focus-visible:outline-offset-4"
+              className="relative block w-full overflow-hidden rounded-theme-lg text-left focus-visible:outline-offset-4"
               aria-label={`Open photo: ${item.caption}`}
               data-testid="gallery-item"
               data-category={item.category}
             >
               <StudioImage
                 image={item.image}
+                showDemoBadge={false}
                 sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
                 imageClassName="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transform-none"
               />
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-black/60 to-transparent p-4 pt-12 text-sm text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                <span>{item.caption}</span>
-                <Expand aria-hidden className="size-4 shrink-0" />
-              </span>
             </button>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 rounded-b-theme-lg bg-linear-to-t from-black/60 to-transparent p-4 pt-12 text-sm text-white opacity-0 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100"
+            >
+              <span>{item.caption}</span>
+              <Expand className="size-4 shrink-0" />
+            </span>
+            {item.image.isDemo ? (
+              <Badge variant="demo" className="pointer-events-none absolute top-3 left-3 text-[0.7rem]">
+                Demo image
+              </Badge>
+            ) : null}
           </motion.li>
         ))}
       </ul>

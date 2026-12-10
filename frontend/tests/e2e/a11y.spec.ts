@@ -23,6 +23,9 @@ test.describe("accessibility (axe, WCAG 2.1 A/AA)", () => {
       for (const path of PAGES) {
         await page.goto(path);
         await page.waitForLoadState("networkidle");
+        // Reveal hover-only content (e.g. gallery captions) so it is always scanned, not just by chance.
+        const tile = page.getByTestId("gallery-item").first();
+        if (await tile.count()) await tile.hover();
         const results = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
           .analyze();
