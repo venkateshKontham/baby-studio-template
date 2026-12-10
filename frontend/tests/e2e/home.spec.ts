@@ -6,34 +6,33 @@ test("health endpoint responds", async ({ request }) => {
   expect(await response.json()).toMatchObject({ status: "ok" });
 });
 
-test("home page renders brand and tagline", async ({ page }) => {
+test("home page renders the hero, CTAs and key sections", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Baby Studio/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Little Moments, Forever Memories.");
+  const main = page.locator("main");
+  await expect(main.getByRole("link", { name: "Book a Photoshoot" }).first()).toHaveAttribute(
+    "href",
+    "/booking",
+  );
+  await expect(main.getByRole("link", { name: "Explore Gallery" })).toHaveAttribute("href", "/gallery");
+
+  for (const heading of [
+    "Sessions for every little chapter",
+    "A glimpse of the gallery",
+    "Thoughtfully planned sessions",
+    "Calm, careful and completely baby-led",
+    "What families say",
+    "Good to know before you book",
+    "Say hello",
+  ]) {
+    await expect(page.getByRole("heading", { level: 2, name: heading })).toBeAttached();
+  }
+  await expect(page.getByTestId("demo-notice")).toBeVisible();
+  await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached();
 });
 
-test("default theme is Luxury Pastel", async ({ page }) => {
+test("hero exposes the 3D scene slot for Phase 3", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "luxury-pastel");
-});
-
-test("theme selection is applied and persists across reloads", async ({ page }) => {
-  await page.goto("/");
-  const html = page.locator("html");
-  const bodyBg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  const before = await bodyBg();
-
-  await page.getByTestId("theme-switcher").selectOption("modern-premium");
-  await expect(html).toHaveAttribute("data-theme", "modern-premium");
-  await expect.poll(bodyBg).not.toBe(before);
-
-  await page.reload();
-  await expect(html).toHaveAttribute("data-theme", "modern-premium");
-  await expect(page.getByTestId("theme-switcher")).toHaveValue("modern-premium");
-});
-
-test("an invalid stored theme falls back to the default", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("baby-studio-theme", "<script>bad</script>"));
-  await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "luxury-pastel");
+  await expect(page.locator("[data-scene-slot]")).toBeAttached();
 });

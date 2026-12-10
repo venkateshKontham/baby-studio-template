@@ -19,41 +19,69 @@
 | Concern     | Choice                                                                    |
 | ----------- | ------------------------------------------------------------------------- |
 | Framework   | Next.js 16.5 App Router, React 19.3, Cache Components + Partial Prefetching (Next 16 defaults) |
-| Styling     | Tailwind CSS 4 with CSS-variable design tokens; shadcn/ui primitives (`src/components/ui`) |
-| Motion / 3D | Framer Motion, GSAP, Three.js + React Three Fiber + Drei (installed; used from Phase 2+) |
-| Testing     | Playwright (desktop Chrome + Pixel 7 emulation)                           |
+| Styling     | Tailwind CSS 4 with CSS-variable design tokens; shadcn/ui-style primitives on Radix (`src/components/ui`) |
+| Motion      | Framer Motion (reveals, page transitions, hover, dialogs); GSAP + ScrollTrigger only for the hero parallax |
+| Forms       | Zod schemas shared by the booking and contact forms (`src/lib/validation.ts`) |
+| Testing     | Vitest (unit), Playwright (e2e, desktop Chrome + Pixel 7), axe-core (accessibility) |
 
 ```
 src/
-├── app/                 routes; app/api/health is the frontend liveness probe
-├── components/ui/       shadcn/ui primitives (copied source, owned by us)
-├── components/theme/    theme switcher
-├── config/site.ts       brand constants (name, tagline)
-├── lib/                 env access, utilities
-└── themes/              theme registry, init script, useTheme hook, CSS tokens
+├── app/
+│   ├── layout.tsx          html/body, fonts, theme init script, providers
+│   ├── (site)/             public website: layout (header/footer/WhatsApp), template (page transition),
+│   │                       loading, error, and every page
+│   ├── not-found.tsx, global-error.tsx, sitemap.ts, robots.ts, api/health
+├── proxy.ts                returns a real 404 for unknown /photography/* and /blog/* slugs
+├── components/             ui/ primitives, layout/, hero/, gallery/, booking/, contact/, faq/, ...
+├── config/                 site.ts (brand, navigation, contact config from env), booking.ts (hours, slots)
+├── content/                typed demo content: categories, gallery, packages, testimonials, faqs, blog
+├── services/               booking + enquiry service interfaces with demo adapters
+├── lib/                    env, format, validation, whatsapp, seo helpers
+└── themes/                 theme registry, provider/useTheme, init script, CSS tokens
 ```
+
+**Server and client boundaries.** Pages and most sections are Server Components and are prerendered at build
+time. Client Components are limited to interactive leaves: header/mobile nav, theme selector, gallery grid and
+lightbox, filters, FAQ search, booking wizard, contact form, motion wrappers. Components that read the URL
+(`useSearchParams` in the gallery and booking pages, `params` in the dynamic routes) sit inside `<Suspense>`, as
+Cache Components requires, so the shared App Shell can be prefetched once per route.
+
+**Content is data.** Pages render typed records from `src/content/*`; nothing is hardcoded in components.
+Replacing demo content with real content means editing those files (see FRONTEND_GUIDE.md).
+
+**Services.** `getBookingService()` and `getEnquiryService()` return interfaces (`BookingService`,
+`EnquiryService`). Phase 2 ships only demo adapters, which validate and simulate latency but **send and store
+nothing**, and every success screen says so. The API adapters (`POST /api/v1/bookings`, `/api/v1/enquiries`)
+are added in the backend-integration phase by changing the factory only.
 
 ### Theme architecture
 
+See [THEME_SYSTEM.md](THEME_SYSTEM.md) for the full guide. In short:
+
 - **Single registry:** `src/themes/themes.ts` lists theme ids, labels and metadata. `src/themes/themes.css`
-  defines the same set of semantic CSS variables (`--primary`, `--background`, `--radius`, `--font-display`, ...)
-  for each `[data-theme="..."]`.
-- **Components are theme-agnostic:** they use semantic utilities (`bg-primary`, `font-display`,
-  `rounded-[var(--radius)]`). No page is duplicated per theme, and functionality never depends on the theme.
+  defines the same semantic CSS variables (`--primary`, `--background`, `--radius`, `--font-display`, ...)
+  for each `[data-theme="..."]`, mapped to Tailwind utilities in `globals.css` (`@theme inline`).
+- **Components are theme-agnostic:** they use semantic utilities (`bg-primary`, `font-display`, `rounded-theme`).
+  No page is duplicated per theme, and functionality never depends on the theme.
 - **Source of truth:** the `data-theme` attribute on `<html>`. An inline script in `<head>` applies the stored
   preference **before first paint** (no flash), validating it against the whitelist. `useTheme()` subscribes to
   that attribute with `useSyncExternalStore`, so there is no duplicated React state and no hydration mismatch.
-- **Persistence:** `localStorage` (`baby-studio-theme`). The root layout never re-renders `<html>`, so the theme
-  survives client-side navigation. Reading a cookie on the server was rejected deliberately: it would make every
-  route dynamic and lose static prerendering.
-- **Planned (Phase 2+):** the admin "Theme configuration" will set the site-wide *default* theme via the API;
-  visitor preference still overrides it.
+- **Persistence:** `localStorage` (`baby-studio-theme`). Reading a cookie on the server was rejected
+  deliberately: it would make every route dynamic and lose static prerendering.
+- **Planned:** the admin "Theme configuration" will set the site-wide *default* via the API; visitor
+  preference still overrides it.
 
-### 3D experience (planned, Phase 2+)
+### 3D experience (Phase 3)
 
-React Three Fiber scene loaded with `next/dynamic` (`ssr: false`) behind `Suspense`, so it never blocks the page.
-It will not load when `prefers-reduced-motion` is set, on devices without WebGL, or on low-power devices; a
-lightweight 2D fallback is shown instead. Assets will be compressed glTF (Draco/Meshopt) or procedural geometry.
+Phase 2 ships the integration point, not the scene: the home hero renders `HeroSceneSlot`
+(`src/components/hero/hero-scene-slot.tsx`), an absolutely positioned layer marked `data-scene-slot` that
+reports whether 3D should run (`data-3d-capable`: WebGL available, no reduced-motion preference, no Save-Data).
+Phase 3 mounts a React Three Fiber scene there with `next/dynamic` (`ssr: false`) behind `Suspense`; the
+photographic hero remains the fallback.
+
+The 3D packages were **removed in Phase 2** because nothing used them yet. Reinstall in Phase 3 at versions
+compatible with React 19.3: `three@0.187.0`, `@react-three/fiber@9.8.2`, `@react-three/drei@10.7.9`,
+`@types/three@0.187.0` (dev).
 
 ## Backend (`backend/`)
 
@@ -111,6 +139,10 @@ integrity error and returns `409 Conflict`. Idempotency keys on booking creation
   signed URLs; a recorded parental-consent flag required before any image is published.
 - HTTP security headers on the frontend (`nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`).
   A full CSP comes once the 3D and image origins are fixed.
+- Frontend forms validate for user experience only; the API will re-validate everything. Booking and contact
+  forms currently send nothing anywhere (demo adapters).
+- WhatsApp links are built from a configured, normalised number only, with an `encodeURIComponent`-encoded
+  message; social and map URLs must be `https://` (map: Google Maps embed URLs only).
 - Containers run as a non-root user.
 
 ## Key decisions and version constraints
@@ -124,3 +156,8 @@ integrity error and returns `409 Conflict`. Idempotency keys on booking creation
 | uv for Python                    | Fast, lockfile-based (`uv.lock`), reproducible Docker builds                    |
 | `output: "standalone"` opt-in    | Only the Docker build sets `NEXT_OUTPUT=standalone`; Vercel and `next start` use the default |
 | shadcn/ui as owned source        | Components live in `src/components/ui`; no runtime dependency on the registry  |
+| Theme in `localStorage`, applied by an inline head script | Keeps every page statically prerendered with no theme flash |
+| Custom booking calendar          | Small, keyboard-accessible grid themed by tokens; avoids a date-picker dependency |
+| Zod without a form library       | Two forms; plain state + shared schemas is simpler than adding react-hook-form |
+| Demo images generated from SVG (`npm run images:demo`) | No stock photos or real children in the repository; deterministic, labelled "Demo" |
+| `proxy.ts` for unknown slugs     | Streamed pages keep a 200 status after `notFound()`; the proxy returns a real 404 |

@@ -66,9 +66,15 @@ Frontend (`cd frontend`):
 | `npm run typecheck`     | `tsc --noEmit`                                    |
 | `npm run format:check`  | Prettier (with Tailwind class sorting)            |
 | `npm run build`         | Production build                                  |
-| `npm run test:e2e`      | Playwright; starts `next start` on a built app, so run `npm run build` first |
+| `npm run test:unit`     | Vitest unit tests (validation, WhatsApp URLs, formatting, demo booking service, content integrity) |
+| `npm run test:e2e`      | Playwright (routes, themes, gallery, booking, contact, responsive, axe); starts `next start` on a built app, so run `npm run build` first |
+| `npm run images:demo`   | Regenerate the demo illustrations in `public/images/demo` |
 
 First-time Playwright setup on a new machine: `npx playwright install --with-deps chromium`.
+Test details: [FRONTEND_TESTING.md](FRONTEND_TESTING.md).
+
+Frontend topics: [FRONTEND_GUIDE.md](FRONTEND_GUIDE.md) (pages, content, packages, gallery images,
+WhatsApp and contact settings) and [THEME_SYSTEM.md](THEME_SYSTEM.md) (default theme, adding a theme).
 
 ## Database migrations
 
@@ -101,4 +107,8 @@ migrations before committing.
 
 - **`/health/ready` returns 503:** the database is unreachable. Check `docker compose ps db` and `DATABASE_URL`.
 - **Port already in use:** set `FRONTEND_PORT`, `BACKEND_PORT` or `POSTGRES_PORT` in `.env`.
+- **A `NEXT_PUBLIC_*` change has no effect:** these are inlined at build time. Restart `npm run dev`, or rebuild
+  (`npm run build`, or `docker compose build frontend`).
+- **"Next.js encountered URL data ... outside of Suspense":** a component reading `params`, `searchParams` or
+  `useSearchParams()` must be inside `<Suspense>` (see `app/(site)/gallery/page.tsx`).
 - **`DATABASE_URL must use the 'postgresql+psycopg://' scheme`:** the app uses the psycopg 3 driver.

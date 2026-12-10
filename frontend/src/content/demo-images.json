@@ -1,0 +1,191 @@
+{
+  "newborn-1": {
+    "src": "/images/demo/newborn-1.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Demo image: a sleeping newborn wrapped in a cream knit blanket inside a woven basket, soft window light",
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwBACdASoQABQAPu1oqk6ppiQiMAgBMB2JYwCdMoADgjumCNnG0lz316QA/uhCTnyUJ+7k1ABV6g7XvRIG+2FqHL3oK4dYtHvwAA=="
+  },
+  "newborn-2": {
+    "src": "/images/demo/newborn-2.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Demo image: close-up of tiny newborn feet resting on a soft knitted blanket",
+    "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAQAgCdASoQAAsAA4BaJYwCdAEfbkEfR0YAAP7z60OipVh7tY2qL3hc5gArPBAaUoGcuAAA"
+  },
+  "newborn-3": {
+    "src": "/images/demo/newborn-3.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Demo image: newborn wearing a delicate flower crown, swaddled in sage fabric",
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoQABQAPu1iqk2ppaQiMAgBMB2JZQAAYcwUAaB9mG6wAAD+6EJOfJYNS3NnH/IMetGbuZBCbep7cI0BUk2T8jRbD2yd4gAA"
+  },
+  "newborn-4": {
+    "src": "/images/demo/newborn-4.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Demo image: newborn in a knitted bonnet sleeping in a basket against a warm peach backdrop",
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAsAA4BaJQBOgCPtwuacwAD+8+tDoqVHam9Ho2xeCWUxX1jE4+f6yg165j6O8AA="
+  },
+  "milestone-1": {
+    "src": "/images/demo/milestone-1.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Demo image: wooden alphabet blocks marking a six-month milestone beside a pastel balloon",
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwBACdASoQABQAPu1iqU2ppaQiMAgBMB2JYwDA3CPt05AT+Q/tv2IGywAA/uhCTnwcyMFWhpseMAeoAjhDzmIGy+TgGrmZAAA="
+  },
+  "milestone-2": {
+    "src": "/images/demo/milestone-2.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Demo image: a soft teddy bear sitting next to a balloon for a first birthday milestone",
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAgCdASoQAAsAA4BaJYwCdAEfgI9L9KgAAP7yXwORwJDRUkvY19TzfgbJR9Y3IChX6E355cAAAA=="
+  },
+  "milestone-3": {
+    "src": "/images/demo/milestone-3.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Demo image: a stacking ring toy and letter blocks celebrating a nine-month milestone",
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQBACdASoQABQAPu1kq04ppaQiMAgBMB2JYwCsACPt0tWFA2QWkanHsAD+6EJOfJPwpUErA98OM2ae2lZ5XYAA"
+  },
+  "milestone-4": {
+    "src": "/images/demo/milestone-4.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Demo image: three pastel blocks spelling ONE with a balloon garland",
+    "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAQCdASoQAAsAA4BaJQBOgCPsvnLUXAAA/vJfAKqFdWwnA//RzGztK4e+wQAA"
+  },
+  "cake-smash-1": {
+    "src": "/images/demo/cake-smash-1.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Demo image: a pink drip cake with a number one candle under festive bunting",
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABQBACdASoQABQAPu1kqU2ppaQiMAgBMB2JZQCdMoADg/vqrML+A6IgbowAAP7hg8H1K6gMXgEm7SZ/ZoB56l0VRbLErI4gAAA="
+  },
+  "cake-smash-2": {
+    "src": "/images/demo/cake-smash-2.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Demo image: a happily smashed first birthday cake with crumbs and sprinkles",
+    "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAQCdASoQAAsAA4BaJYwAAxZhep+b1wAA/vPrQ6Kk1A+3U/NM96XfuT32BAAA"
+  },
+  "cake-smash-3": {
+    "src": "/images/demo/cake-smash-3.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Demo image: a two-tier lavender celebration cake with balloons",
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAwCdASoQABQAPu1kqU2ppaQiMAgBMB2JZwC7ACG+pi3nr9+lTYIAAP7e5+b5kGjtXCxRxKt3UkuRr5FvQHLa3ivr3LRRX2wAAA=="
+  },
+  "cake-smash-4": {
+    "src": "/images/demo/cake-smash-4.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Demo image: a peach cake with a glowing candle and bunting in a bright studio",
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADwAQCdASoQAAsAA4BaJQBOgCHgRVFx4AAA/vJjqE/erqKqNmOrct4B9g+Mi4nyuAAAAA=="
+  },
+  "maternity-1": {
+    "src": "/images/demo/maternity-1.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Demo image: silhouette of an expectant mother cradling her bump at sunset",
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBWABDeArknpVSAA/sf1oRs/UxUM4uThcYN9nCUu7kdv3RkLKYKFx2hTkpvogl7DBN2VesAINzPrL2My3l8dpQAAAA=="
+  },
+  "maternity-2": {
+    "src": "/images/demo/maternity-2.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Demo image: expectant mother in a flowing gown backlit by window light",
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAsAA4BaJQBOgCPpOlBDyAAA/vJfC6fKXrrkYfhoTZK10nA6epEheOhn1gEeTPDrR3UBGBNEAAAA"
+  },
+  "maternity-3": {
+    "src": "/images/demo/maternity-3.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Demo image: maternity portrait silhouette in a meadow at dusk",
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABQAPu1iqU2ppaOjMAgBMB2JZQCsMoADSx+Rspk6gAD+x/XKHQflDJEc/AvQTuDxLrUzSWyW1NHh9b3bryunWMaSGjRcdNvy/n5YIqhxuAAA"
+  },
+  "maternity-4": {
+    "src": "/images/demo/maternity-4.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Demo image: a pair of tiny baby shoes and a knitted toy waiting for a new arrival",
+    "blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAsAA4BaJQBOgCPtxKdPlAAA/vJfAKNbnJD+iKKikluoJ74AAA=="
+  },
+  "family-1": {
+    "src": "/images/demo/family-1.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Demo image: silhouettes of two parents and a child holding hands at golden hour",
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoQAAsAA4BaJZgCdAEfZ+wAAP7uH6RztipPdDeZLifmj5SCV3cGHccc9hCtrIHfSCjYA26q0tFApV6Z+AAAAA=="
+  },
+  "family-2": {
+    "src": "/images/demo/family-2.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Demo image: two pairs of grown-up shoes and a tiny pair of baby shoes lined up on a wooden floor",
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoQABQAPu1iqk2ppaQiMAgBMB2JZQCsACPwHQMIkIvoAAD+6EHVR/ksmSvlKc82vFahAYCMsoVNQgc9tI78yrQTXgVqgAAA"
+  },
+  "family-3": {
+    "src": "/images/demo/family-3.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Demo image: a family of four walking together through a meadow at dusk",
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAAsAA4BaJQBOgCKV+DDH4gAA/ugbZTNX8hmD5DLQXe1MOJG8cmTrB97C+EaJE0GxqG2AAAA="
+  },
+  "family-4": {
+    "src": "/images/demo/family-4.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Demo image: a family picnic blanket with a wicker basket, a teddy bear and baby shoes at golden hour",
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYgCdMoRwACnKZIoIBzwIvoAA/tZ+45QJEKxQU4a2ui25W45HjVziYbB+VIDj2V5Le1kCPC9Qvx73Nd3cm26OZmcc97fkp0J4RnAA"
+  },
+  "hero-home": {
+    "src": "/images/demo/hero-home.webp",
+    "width": 2400,
+    "height": 1350,
+    "alt": "Demo image: a sleeping newborn in a woven basket in a softly lit photography studio",
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAkAA4BaJQBOgCPtnytHrAD+8HYMuk4HptvAinH5O85hW6SXflu4CSS++xYAAAA="
+  },
+  "studio": {
+    "src": "/images/demo/studio.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Demo image: a bright photography studio with a seamless backdrop, posing beanbag and softbox light",
+    "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAQAgCdASoQAAsAA4BaJQBOgCKlwiv36iwAAP70BGg3Jr5AHRsRbNSs3qhxDd4gAAA="
+  },
+  "hero-newborn": {
+    "src": "/images/demo/hero-newborn.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Demo image: newborn in a knitted bonnet sleeping in a basket against a warm peach backdrop",
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoQAAkAA4BaJQBOgCHZdiTz4gAA/vU8ghzm4JUo+DlTsG8pqFfZFDqoRhrcibsqgAA="
+  },
+  "hero-milestone": {
+    "src": "/images/demo/hero-milestone.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Demo image: a soft teddy bear sitting next to a balloon for a first birthday milestone",
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoQAAkAA4BaJYwCdAEVwl/PMgAA/vU8m5Af18d65DAAv1EhWw7rDxxM9prrntvYAAA="
+  },
+  "hero-cake-smash": {
+    "src": "/images/demo/hero-cake-smash.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Demo image: a peach cake with a glowing candle and bunting in a bright studio",
+    "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAQAgCdASoQAAkAA4BaJQBOgCPw2v+qOVwAAP7z7iWUjLSQpGsFuO3woPjK12PfAAA="
+  },
+  "hero-maternity": {
+    "src": "/images/demo/hero-maternity.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Demo image: expectant mother in a flowing gown backlit by window light",
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAkAA4BaJQBOgB9aWFIhAAD+8+ym489QfT299T3ynxzdZk4W6jBNxldPrsvMcIDGJZd+AAA="
+  },
+  "hero-family": {
+    "src": "/images/demo/hero-family.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Demo image: silhouettes of two parents and a child holding hands at golden hour",
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAkAA4BaJZgCdAENQ5cAAP7wY8Kw2pWCOdPey+G/JG2BI+ZDlzmpi7xaW3LTFZZvk9cbmoYhWkr8AAA="
+  }
+}
