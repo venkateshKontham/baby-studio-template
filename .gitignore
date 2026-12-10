@@ -14,6 +14,8 @@ uploads/
 media/
 private/
 customer-albums/
+# Source code, not customer media:
+!frontend/src/components/media/
 
 # --- Python ---
 __pycache__/
