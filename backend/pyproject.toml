@@ -5,7 +5,7 @@ description = "Baby Studio API: bookings, gallery, packages and admin services."
 requires-python = ">=3.12"
 dependencies = [
     "alembic==1.20.1",
-    "fastapi==0.166.0",
+    "fastapi==0.168.3",
     "psycopg[binary,pool]==3.3.10",
     "pydantic==2.14.4",
     "pydantic-settings==2.16.4",
